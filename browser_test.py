@@ -13,6 +13,7 @@ with sync_playwright() as pw:
         errors = []
         p.on('pageerror', lambda error: errors.append(str(error)))
         p.goto(f'http://127.0.0.1:{server.server_port}')
+        p.click('#sources')
         p.wait_for_selector('.card')
         assert p.locator('.card').count() == 10
         assert p.locator('.domain').first.inner_text() == 'gleif.org'
@@ -41,7 +42,7 @@ with sync_playwright() as pw:
         assert p.get_by_role('dialog',name='Open Government Data India').is_visible()
         p.keyboard.press('Escape')
         assert p.locator('.details:focus').count() == 1
-        p.click('#tabs button:nth-child(2)')
+        p.click('#tabs button:nth-child(3)')
         assert p.locator('#tabs [aria-current]').count() == 1
         p.go_back()
         assert p.input_value('#region') == 'India' and p.input_value('#query') == 'India'
@@ -53,13 +54,13 @@ with sync_playwright() as pw:
         assert 'Open Government Data India' in dl.value.path().read_text()
         p.click('#reset')
         assert p.locator('.card').count() == 10
-        p.click('#tabs button:nth-child(2)')
+        p.click('#tabs button:nth-child(3)')
         p.locator('.save').press('Enter')
         assert p.evaluate("document.activeElement.tagName") != 'BODY'
         p.click('#tabs button:last-child')
         for i in range(2):
-            p.locator('form input').nth(i).set_input_files(dict(name='file.json',mimeType='application/json',buffer=('{"status":"%s"}'%['Pending','Published'][i]).encode()))
-        p.click('form button')
+            p.locator('#lab form input').nth(i).set_input_files(dict(name='file.json',mimeType='application/json',buffer=('{"status":"%s"}'%['Pending','Published'][i]).encode()))
+        p.click('#lab form button')
         p.wait_for_function('document.querySelector("pre").textContent.includes("Published")')
         assert p.evaluate('document.documentElement.scrollWidth') == width
         assert not errors, errors

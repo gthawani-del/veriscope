@@ -1,0 +1,150 @@
+{
+  "corporate": {
+    "at": "2026-12-29T17:46:06.755Z",
+    "rows": [
+      {
+        "title": "RELIANCE INDUSTRIES LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/5493003UOETFYRONLG31",
+        "country": "IN",
+        "city": "Mumbai",
+        "matched": true,
+        "fields": {
+          "LEI": "5493003UOETFYRONLG31",
+          "Registry ID": "L17110MH1973PLC019786",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Created": "1973-05-08",
+          "Record updated": "2026-11-02",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        }
+      },
+      {
+        "title": "RELIANCE INDUSTRIES HOLDING PRIVATE LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/3358001EWYELEJACEV40",
+        "country": "IN",
+        "city": "Mumbai",
+        "matched": false,
+        "fields": {
+          "LEI": "3358001EWYELEJACEV40",
+          "Registry ID": "U51103MH2007PTC168016",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Created": "2007-02-20",
+          "Record updated": "2026-03-31",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        }
+      },
+      {
+        "title": "RELIANCE INDUSTRIES LIMITED EMPLOYEES GRATUITY FUND",
+        "url": "https://api.gleif.org/api/v1/lei-records/3358002GX7DZU37OEI61",
+        "country": "IN",
+        "city": "Mumbai",
+        "matched": false,
+        "fields": {
+          "LEI": "3358002GX7DZU37OEI61",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Created": "1975-12-01",
+          "Record updated": "2026-12-04",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        }
+      },
+      {
+        "title": "RELIANCE INDUSTRIES LTD STAFF SUPERANNUATION SCHEME",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800B3VQZ1R67R2I80",
+        "country": "IN",
+        "city": "Mumbai",
+        "matched": false,
+        "fields": {
+          "LEI": "335800B3VQZ1R67R2I80",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Created": "1976-04-11",
+          "Record updated": "2026-12-04",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        }
+      },
+      {
+        "title": "RELIANCE PLASTIC INDUSTRIES",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800CO2E555Q1ZEY28",
+        "country": "IN",
+        "city": "Rajkot",
+        "matched": false,
+        "fields": {
+          "LEI": "335800CO2E555Q1ZEY28",
+          "Registry ID": "24AACFR3982J1ZZ",
+          "Entity status": "ACTIVE",
+          "LEI status": "LAPSED",
+          "Registered city": "Rajkot",
+          "Country": "IN",
+          "Created": "1982-09-28",
+          "Record updated": "2025-07-03",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        }
+      }
+    ]
+  },
+  "research": {
+    "at": "2026-12-29T17:45:34Z",
+    "rows": [
+      {
+        "title": "Sustainability reporting in India: A case study of reliance industries limited",
+        "url": "https://doi.org/10.22271/27084515.2026.v7.i5a.1197",
+        "fields": {
+          "Year": "2026",
+          "Publication": "Asian Journal of Management and Commerce",
+          "Type": "journal article",
+          "DOI": "10.22271/27084515.2026.v7.i5a.1197"
+        }
+      },
+      {
+        "title": "A Study on Financial Performance of Reliance Industries",
+        "url": "https://doi.org/10.55248/gengpi.07.0226.0207",
+        "fields": {
+          "Year": "2026",
+          "Publication": "International Journal of Research Publication and Reviews",
+          "Type": "journal article",
+          "DOI": "10.55248/gengpi.07.0226.0207"
+        }
+      },
+      {
+        "title": "Study on the Financial Performance Analysis of Reliance Industries Limited",
+        "url": "https://doi.org/10.55248/gengpi.07.0226.0262",
+        "fields": {
+          "Year": "2026",
+          "Publication": "International Journal of Research Publication and Reviews",
+          "Type": "journal article",
+          "DOI": "10.55248/gengpi.07.0226.0262"
+        }
+      },
+      {
+        "title": "A STUDY ON FINANCIAL PERFORMANCE EVALUTION OF RELIANCE INDUSTRIES LIMITED",
+        "url": "https://doi.org/10.55248/gengpi.07.0326.0741",
+        "fields": {
+          "Year": "2026",
+          "Publication": "International Journal of Research Publication and Reviews",
+          "Type": "journal article",
+          "DOI": "10.55248/gengpi.07.0326.0741"
+        }
+      },
+      {
+        "title": "A STUDY ON FINANCIAL PERFORMANCE OF RELIANCE INDUSTRIES LIMITED",
+        "url": "https://doi.org/10.36893/jk.2025.v15i3.029",
+        "fields": {
+          "Year": "2025",
+          "Publication": "Juni Khyat",
+          "Type": "journal article",
+          "DOI": "10.36893/jk.2025.v15i3.029"
+        }
+      }
+    ]
+  }
+}

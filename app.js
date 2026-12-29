@@ -2,6 +2,9 @@ import {mountEvidence} from './evidence.js';
 import {search,exportCSV} from './engine.js';
 const $=id=>document.getElementById(id), tabs=[...$('tabs').children];
 import {mark} from './marks.js';
+// Preserve existing history indices for Sources, Saved and Evidence lab.
+tabs.push(tabs.shift());
+import './investigate.js';
 import {setupLab} from './lab.js';
 const paths={
  moon:'M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z',
@@ -80,14 +83,15 @@ function showView(i){
   if(index===i)tab.setAttribute('aria-current','page');
   else tab.removeAttribute('aria-current');
  });
- document.querySelector('h1').textContent=['Source explorer','Saved sources','Evidence lab'][i];
+ document.querySelector('h1').textContent=['Source explorer','Saved sources','Evidence lab','Investigate'][i];
  $('intro').hidden=i!==1;
  $('intro').textContent='Bookmarks stored in this browser.';
- $('total').hidden=i===2;
+ $('total').hidden=i>=2;
+ $('investigation').hidden=i!==3;
  document.title='Veriscope — '+document.querySelector('h1').textContent;
- $('download').hidden=i===2;
- $('bar').style.display=i===2?'none':'flex';$('library').hidden=i===2;$('lab').hidden=i!==2;
- if(i!==2)for(const k of fields)$(k).value=filters[i]?.[k]||'';
+ $('download').hidden=i>=2;
+ $('bar').style.display=i===2?'none':'flex';$('library').hidden=i>=2;$('lab').hidden=i!==2;
+ if(i<2)for(const k of fields)$(k).value=filters[i]?.[k]||'';
  render()
 }
 function updateFilters(){
@@ -95,14 +99,14 @@ function updateFilters(){
  try{sessionStorage.veriscopeFilters=JSON.stringify(filters)}catch{}
  render()
 }
-history.replaceState({view:history.state?.view??0},'');
+history.replaceState({view:history.state?.view??3},'');
 tabs.forEach((tab,i)=>tab.onclick=()=>{
  if(view===i)return;
  history.pushState({view:i},'');
  showView(i)
  window.scrollTo(0,0)
 });
-window.onpopstate=e=>showView(e.state?.view??0);
+window.onpopstate=e=>showView(e.state?.view??3);
 $('query').oninput=$('cat').onchange=$('region').onchange=updateFilters;
 $('reset')?.addEventListener('click',()=>{
  for(const k of fields)$(k).value='';
@@ -110,9 +114,10 @@ $('reset')?.addEventListener('click',()=>{
  $('query').focus()
 });
 $('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportCSV(results)],{type:'text/csv;charset=utf-8'}));a.download='veriscope-sources.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
-const form=document.querySelector('form'),out=document.querySelector('pre');
+const form=document.querySelector('#lab form'),out=document.querySelector('pre');
 mountEvidence(form,out);
 setupLab();
+showView(history.state.view);
 try{
  const r=await fetch('./sources.json');if(!r.ok)throw Error();data=await r.json();
  for(const [key,field] of [['cat','category'],['region','region']])for(const val of [...new Set(data.map(d=>d[field]))].sort())$(key).add(new Option(val,val));

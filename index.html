@@ -1,15 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veriscope — Source explorer</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veriscope — Source explorer</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="investigate.css"></head>
 <body>
 <header><nav>
 <strong><svg aria-hidden="true" viewBox="0 0 40 36" width="38"><path fill="#5894ff" d="M0 3h10l11 20-5 10zM14 3h9l3 6-4.5 8.5z"/><path fill="#a1d3ff" d="M30 3h10L23 34h-6z"/></svg>Veriscope</strong>
-<div id="tabs"><button class="active"><i data-icon="stack"></i>Sources</button>
+<div id="tabs"><button id="investigate" class="active"><i data-icon="search"></i>Investigate</button><button id="sources"><i data-icon="stack"></i>Sources</button>
 <button><i data-icon="save"></i>Saved <span id="count">0</span></button>
 <button><i data-icon="lab"></i>Evidence lab</button></div>
 <button id="theme" aria-label="Dark mode" aria-pressed="false"></button></nav></header>
 <main>
-<section><div class="heading"><h1>Source explorer</h1><span id="total" aria-live="polite">Loading…</span></div><p id="intro" hidden></p>
-<button id="download" aria-label="Export CSV"><i data-icon="export"></i><span><span class="verb">Export </span>CSV</span></button></section>
-<div id="library">
+<section><div class="heading"><h1>Investigate</h1><span id="total" hidden aria-live="polite">Loading…</span></div><p id="intro" hidden></p>
+<button id="download" hidden aria-label="Export CSV"><i data-icon="export"></i><span><span class="verb">Export </span>CSV</span></button></section>
+<div id="investigation">
+<form id="lookup" class="tools">
+<label><i data-icon="search"></i><input type="search" id="term" aria-label="Company or city" placeholder="Company or city" required maxlength="120" autocomplete="off"></label>
+<button class="primary" id="run">Investigate</button>
+</form>
+<p class="scope">Use public company or city names only. Queries go to GLEIF and Crossref.</p>
+<p id="lookupStatus" role="status"></p>
+<div id="start"><h2>Search five public record collections</h2>
+<p>Check legal entities, published financial results, Indian refinery records, research titles and city coordinates.</p>
+<button id="example">Try Reliance Industries <i data-icon="next"></i></button></div>
+<div id="modules" aria-label="Result categories" role="group"></div>
+<div id="findings"></div></div>
+<div id="library" hidden>
 <div class="tools">
 <label id="bar"><i data-icon="search"></i><input type="search" id="query" placeholder="Search" aria-label="Search sources"></label>
 <label><i data-icon="category"></i><select id="cat" aria-label="Category"><option value="">All categories</option></select><i data-icon="down"></i></label>

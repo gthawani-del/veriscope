@@ -1,0 +1,36 @@
+#investigation{max-width:1040px}
+#investigation h2{font-size:20px;letter-spacing:-.4px}
+#lookup{margin-bottom:8px}
+#lookup label{flex:1 1 230px}
+#lookup button{padding-inline:24px}
+#investigation p{color:var(--muted);font-size:14px}
+#investigation .scope{font-size:13px}
+#lookupStatus:not(:empty){margin:24px 0 12px;font-weight:600}
+#start,#findings:not(:empty){background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:12px;margin-top:16px}
+#start p,#findings p{margin:8px 0 12px}
+#example,#investigation a{color:var(--accent);font-size:14px;font-weight:600}
+#modules{display:flex;gap:8px;flex-wrap:wrap}
+#modules button{flex:auto;justify-content:center;padding:8px 14px;font-size:14px;font-weight:600;border-radius:8px;background:var(--panel);border:1px solid var(--edge)}
+#modules button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--soft)}
+#modules span,summary small{font-weight:500;font-size:13px;background:var(--bg);color:var(--muted);padding:2px 6px;border-radius:4px}
+#findings strong{display:block;margin-top:16px}
+#findings .origin{color:var(--accent);font-size:13px}
+#findings details{border-top:1px solid var(--line);margin-top:12px}
+#findings summary{cursor:pointer;font-size:16px;font-weight:600;padding:14px 0}
+#findings small{display:inline-block;margin-left:12px;background:var(--soft);color:var(--accent)}
+#findings dl{display:grid;grid-template-columns:minmax(140px,28%) 1fr;font-size:14px;margin:0 0 12px}
+#findings dt,#findings dd{padding:8px 12px;margin:0;border-bottom:1px solid var(--line)}
+#findings dt{color:var(--muted);background:var(--bg)}
+#findings a{display:inline-block;padding:10px 0}
+@media(max-width:960px){nav{gap:8px}#tabs button{padding-inline:8px}}
+@media(max-width:600px){
+ #tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lookup button{width:100%}
+ #findings:not(:empty),#start{padding:16px}
+ #findings dl{display:block}
+ #findings dt{border:0;padding:6px 0 2px;background:transparent;font-size:13px}
+ #findings dd{padding:0 0 6px}
+ #findings small{display:table;margin:6px 0 0}
+ #modules button{padding:6px 8px;font-size:13px}
+}
+#lookup label svg{display:block}

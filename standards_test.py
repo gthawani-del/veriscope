@@ -41,6 +41,7 @@ def test(browser, url, width):
     page = browser.new_page(viewport={'width':width, 'height':844}, color_scheme='light')
     page.set_default_timeout(4000)
     page.goto(url)
+    page.click('#sources')
     page.wait_for_selector('.card')
     check_layout(page,width,'normal')
     check_contrast(page)
