@@ -24,3 +24,21 @@ test('reject non-queries and long input',()=>{
  for(const x of [null,{},' ','a','a'.repeat(121),'https://a.com','test@example.com'])assert.equal(validate(x),null);
  assert.equal(validate(' Reliance   Industries '),'Reliance Industries');
 });
+test('all target companies have dated provider fallbacks, not synthetic live matches',async()=>{
+ for(const name of ['Tata Motors','HDFC Bank','Microsoft']){
+  const r=await investigate(name,providers);
+  for(const id of ['corporate','research']){
+   assert.equal(r[id].mode,'Snapshot');
+   assert.ok(Date.parse(r[id].at));
+   assert.ok(r[id].rows.length);
+  }
+ }
+});
+test('bulk annual results reach the investigation response',async()=>{
+ const r=await investigate('Apple',providers);
+ assert.equal(r.financial.rows[0].fields.CIK,'320193');
+});
+test('partial results disclose unavailable research source',async()=>{
+ const r=await investigate('Tata Motors',{...providers,research:async()=>[{fields:{Coverage:'Europe PMC unavailable'}}]});
+ assert.match(r.research.mode,/partial/i);
+});

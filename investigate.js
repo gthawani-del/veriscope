@@ -1,10 +1,10 @@
 const get=id=>document.getElementById(id);
 const modules={
- corporate:['Corporate','GLEIF legal entities. A name match alone does not establish identity.'],
- financial:['Financial','Issuer reports for Reliance Industries and Infosys only. Figures are consolidated, in Indian rupees.'],
- government:['Government','India · Petroleum Planning & Analysis Cell. Search refinery operators, states or listed places. Installed capacity is not output.'],
- research:['Research','Crossref · Up to five matching titles from the first 30 records. A title mention does not establish affiliation.'],
- geospatial:['Geospatial','GeoNames city coordinates, not office or facility locations. Covers Indian cities in cities15000 and other cities with at least one million people.']
+ corporate:['Corporate','GLEIF legal entities. Check the LEI and any former names to confirm identity.'],
+ financial:['Financial','Check each report’s period, scope, currency and units before comparing figures.'],
+ government:['Government','Search SEC filings, Indian refinery records or World Bank population by economy name.'],
+ research:['Research','Crossref and Europe PMC · Up to five title matches. A mention does not establish affiliation.'],
+ geospatial:['Geospatial','GeoNames city coordinates, not office or facility locations. Check the country and region when names repeat.']
 };
 const node=(tag,value)=>{
  const el=document.createElement(tag);
@@ -35,7 +35,7 @@ function showResults({query,results}){
   rows.forEach((row,index)=>{
    const d=node('details');
    d.open=index===0;
-   const label=key==='corporate'?(row.matched?'Name match':'Other candidate'):row.asOf;
+   const label=key==='corporate'?(row.matched?'Selected record':'Other candidate'):row.asOf;
    const head=node('summary',row.title);
    if(label)head.append(node('small',label));
    const fields=node('dl');

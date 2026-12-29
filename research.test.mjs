@@ -37,3 +37,30 @@ test('Crossref errors stay distinct from empty returns', async t=>{
   await assert.rejects(research('Acme'),/429/);
   assert.deepEqual(await research('...'),[]);
 });
+
+test('supports international legal suffixes and accent-insensitive title boundaries', async t=>{
+  const items=[item('3','Étude de Société Générale en France'),item('4','Societe GeneraleX'),
+    item('5','Microsoft products'),item('6','Volkswagen electrification'),item('7','Banco Español')];
+  t.mock.method(globalThis,'fetch',async url=>new URL(url).hostname==='api.crossref.org'
+    ?Response.json({message:{items}}):new Response('',{status:503}));
+  for(const [query,id] of [['Societe Generale S.A.','3'],['Microsoft Corporation','5'],['Volkswagen AG','6'],['Banco Espanol S.A.','7']]){
+    assert.deepEqual((await research(query)).map(r=>r.fields.DOI),['10.4324/'+id]);
+  }
+});
+
+test('Europe PMC contributes title-only records even when Crossref is unavailable',async t=>{
+  t.mock.method(globalThis,'fetch',async url=>{
+    if(new URL(url).hostname==='api.crossref.org')return new Response('',{status:503});
+    assert.equal(new URL(url).searchParams.get('query'),'TITLE:"Tata Motors"');
+    return Response.json({resultList:{result:[
+      {title:'Case of Tata Motors',pmcid:'PMC8327897',pubYear:'2021',authorString:'excluded'},
+      {title:'Tata steel',pmcid:'PMC123'}
+    ]}});
+  });
+  const result=await research('Tata Motors');
+  assert.equal(result.length,1);
+  assert.equal(result[0].url,'https://europepmc.org/articles/PMC8327897');
+  assert.equal(result[0].fields.Index,'Europe PMC');
+  assert.ok(result[0].fields.Coverage.includes('Crossref'));
+  assert.ok(!JSON.stringify(result).includes('excluded'));
+});
