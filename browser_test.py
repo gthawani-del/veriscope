@@ -15,6 +15,13 @@ with sync_playwright() as pw:
         p.goto(f'http://127.0.0.1:{server.server_port}')
         p.wait_for_selector('.card')
         assert p.locator('.card').count() == 10
+        assert p.locator('.domain').first.inner_text() == 'gleif.org'
+        p.click('#theme')
+        assert p.locator('html').get_attribute('data-theme') == 'dark'
+        p.reload()
+        p.wait_for_selector('.card')
+        assert p.locator('html').get_attribute('data-theme') == 'dark'
+        p.click('#theme')
         for selector in ['.save','.details','#download','#cat','#region']:
             box = p.locator(selector).first.bounding_box()
             assert min(box['width'],box['height']) >= 44, (width,selector,box)

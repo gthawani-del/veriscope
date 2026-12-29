@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id), tabs=[...$('tabs').children];
 import {mark} from './marks.js';
 import {setupLab} from './lab.js';
 const paths={
+ moon:'M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z',
+ sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
  stack:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
  lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
  save:'M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-4z',
@@ -15,6 +17,21 @@ const paths={
 };
 const icon=name=>`<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme;
+ $('theme').setAttribute('aria-pressed',String(theme==='dark'));
+ $('theme').innerHTML=icon(theme==='dark'?'sun':'moon');
+ $('theme').title=theme==='dark'?'Switch to light mode':'Switch to dark mode';
+}
+let initial='light';
+try{if(localStorage.veriscopeTheme==='dark')initial='dark'}catch{}
+applyTheme(initial);
+$('theme').onclick=()=>{
+ const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ applyTheme(theme);
+ try{localStorage.veriscopeTheme=theme}catch{}
+};
+const domain=d=>new URL(d.url).hostname.replace(/^www\./,'');
 let data=[],saved=new Set(),view=0,results=[];
 try{saved=new Set(JSON.parse(localStorage.veriscope||'[]'))}catch{}
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -26,13 +43,14 @@ function render(){
  $('count').textContent=saved.size;
  results=search(data,$('query').value).filter(d=>(!view||saved.has(d.id))&&(!$('cat').value||d.category===$('cat').value)&&(!$('region').value||d.region===$('region').value));
  $('download').disabled=!results.length;
- $('total').textContent=results.length+' source'+(results.length===1?'':'s');
+ $('total').innerHTML=results.length+'<span class="unit"> source'+(results.length===1?'':'s')+'</span>';
  $('grid').innerHTML=results.map(d=>`
-  <div class="card">
+  <div class="card" data-type="${esc(d.category)}">
    ${mark(d)}
-   <div class="copy"><h2><button class="details" aria-label="View source — ${esc(d.name)}, ${esc(d.region)}" data-key="${d.id}">${esc(d.name)}</button></h2><p>${esc(d.description)}</p></div>
-   <span class="category" data-type="${esc(d.category)}">${esc(d.category)}</span>
-   <span class="region">${icon('globe')}${esc(d.region)}</span>
+   <div class="copy"><h2><button class="details" aria-label="View source — ${esc(d.name)}, ${esc(d.region)}" data-key="${d.id}">${esc(d.name)}</button></h2><span class="domain">${esc(domain(d))}</span></div>
+   <p class="coverage">${esc(d.description)}</p>
+   <span class="category">${esc(d.category)}</span>
+   <span class="region">${esc(d.region)}</span>
    <button class="save" data-key="${d.id}" aria-pressed="${saved.has(d.id)}" aria-label="${saved.has(d.id)?'Unsave':'Save'} ${esc(d.name)}">${icon('save')}</button>
    ${icon('next')}
   </div>`).join('') || `<div class="empty">${view&&!saved.size?'Bookmark a source to save it on this device.':'No matching sources. Try another topic or clear your filters.'}</div>`;
@@ -49,7 +67,7 @@ $('grid').onclick=e=>{
  (buttons[Math.min(index,buttons.length-1)]||tabs[view]).focus();
  return
  }
- document.querySelector('article').innerHTML=mark(d)+`<h2 id="source-title">${esc(d.name)}</h2><p>${esc(d.description)}</p><b>Example</b><p>${esc(d.example)}</p><b>${esc(d.access)}</b><p>${esc(d.license)}</p><a class="primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Open official site ↗</a><a href="${esc(d.terms)}" target="_blank" rel="noopener noreferrer">Source terms ↗</a>`;
+ document.querySelector('article').innerHTML=mark(d)+`<h2 id="source-title">${esc(d.name)}</h2><span class="domain">${esc(domain(d))}</span><p>${esc(d.description)}</p><b>Example</b><p>${esc(d.example)}</p><b>${esc(d.access)}</b><p>${esc(d.license)}</p><a class="primary" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Open official site ↗</a><a href="${esc(d.terms)}" target="_blank" rel="noopener noreferrer">Source terms ↗</a>`;
  const dialog=document.querySelector('dialog');
  dialog.setAttribute('aria-labelledby','source-title');
  dialog.showModal()
@@ -63,7 +81,10 @@ function showView(i){
   else tab.removeAttribute('aria-current');
  });
  document.querySelector('h1').textContent=['Source explorer','Saved sources','Evidence lab'][i];
- $('intro').textContent=['Explore public datasets, registries and official records.','Your bookmarks in this browser.','Verify and compare local records.'][i];
+ $('intro').hidden=i!==1;
+ $('intro').textContent='Bookmarks stored in this browser.';
+ $('total').hidden=i===2;
+ document.title='Veriscope — '+document.querySelector('h1').textContent;
  $('download').hidden=i===2;
  $('bar').style.display=i===2?'none':'flex';$('library').hidden=i===2;$('lab').hidden=i!==2;
  if(i!==2)for(const k of fields)$(k).value=filters[i]?.[k]||'';

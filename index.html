@@ -1,20 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veriscope — Source explorer</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="lab.css"></head>
 <body>
 <header><nav>
-<strong><svg aria-hidden="true" viewBox="0 0 40 36" width="38"><path fill="#ff7856" d="M0 3h10l11 20-5 10zM14 3h9l3 6-4.5 8.5z"/><path fill="#ffab8d" d="M30 3h10L23 34h-6z"/></svg>Veriscope</strong>
+<strong><svg aria-hidden="true" viewBox="0 0 40 36" width="38"><path fill="#5894ff" d="M0 3h10l11 20-5 10zM14 3h9l3 6-4.5 8.5z"/><path fill="#a1d3ff" d="M30 3h10L23 34h-6z"/></svg>Veriscope</strong>
 <div id="tabs"><button class="active"><i data-icon="stack"></i>Sources</button>
 <button><i data-icon="save"></i>Saved <span id="count">0</span></button>
-<button><i data-icon="lab"></i>Evidence lab</button></div></nav></header>
+<button><i data-icon="lab"></i>Evidence lab</button></div>
+<button id="theme" aria-label="Dark mode" aria-pressed="false"></button></nav></header>
 <main>
-<section><h1>Source explorer</h1><p id="intro"></p>
-<button id="download"><i data-icon="export"></i>Export CSV</button></section>
+<section><div class="heading"><h1>Source explorer</h1><span id="total" aria-live="polite">Loading…</span></div><p id="intro" hidden></p>
+<button id="download" aria-label="Export CSV"><i data-icon="export"></i><span><span class="verb">Export </span>CSV</span></button></section>
 <div id="library">
 <div class="tools">
-<label id="bar"><i data-icon="search"></i><input type="search" id="query" placeholder="Search sources or topics" aria-label="Search sources"></label>
+<label id="bar"><i data-icon="search"></i><input type="search" id="query" placeholder="Search" aria-label="Search sources"></label>
 <label><i data-icon="category"></i><select id="cat" aria-label="Category"><option value="">All categories</option></select><i data-icon="down"></i></label>
 <label><i data-icon="globe"></i><select id="region" aria-label="Region"><option value="">All regions</option></select><i data-icon="down"></i></label></div>
-<div class="summary"><p id="total" aria-live="polite">Loading sources…</p><button id="reset" hidden>Clear filters</button></div>
-<div id="directory"><div class="columns" aria-hidden="true"><span>Source</span><span>Category</span><span>Region</span></div><div id="grid"></div></div></div>
+<div class="summary"><button id="reset" hidden>Clear filters</button></div>
+<div id="directory"><div class="columns" aria-hidden="true"><span>Source</span><span>Coverage</span><span>Category</span><span>Region</span></div><div id="grid"></div></div></div>
 <div id="lab" hidden><h2>Compare two snapshots</h2><p>Compare top-level fields and SHA-256 fingerprints. Both files stay on this device.</p><p class="limits">JSON objects only. Up to 2 MB each and 64 levels deep. Use strings for long IDs.</p><form><label>Earlier snapshot<input type="file" accept=".json" required></label><label>Later snapshot<input type="file" accept=".json" required></label><button class="primary">Compare files</button></form><pre aria-live="polite"></pre></div></main>
 <dialog><button id="close" aria-label="Close"><i data-icon="close"></i></button><article></article></dialog>
 <script type="module" src="app.js"></script></body></html>

@@ -35,7 +35,24 @@ export function setupLab() {
     const summary = document.createElement('strong');
     summary.textContent = total;
     const hashes = document.createElement('span');
-    hashes.textContent = earlier + '\n' + later;
-    out.replaceChildren(summary, changes.join('\n'), hashes);
+    hashes.className = 'hashes';
+    hashes.textContent = earlier + '\n\n' + later;
+    // Keep large comparisons readable as plain text without thousands of DOM nodes.
+    const rows = changes.length > 250 ? [changes.join('\n')] : changes.map(changeRow);
+    out.replaceChildren(summary, ...rows, hashes);
   }).observe(out, {childList: true});
+}
+
+function changeRow(raw) {
+  const {field, before, after} = JSON.parse(raw);
+  const row = document.createElement('span');
+  row.className = 'diff';
+  for (const [label, value] of [['Field',field], ['Earlier',before], ['Later',after]]) {
+    const cell = document.createElement('span');
+    const title = document.createElement('em');
+    title.textContent = label;
+    cell.append(title, value === undefined ? 'Not present' : JSON.stringify(value));
+    row.append(cell);
+  }
+  return row;
 }
