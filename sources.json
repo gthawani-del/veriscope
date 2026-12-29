@@ -1,0 +1,122 @@
+[
+  {
+    "id": "gleif",
+    "name": "GLEIF",
+    "category": "Corporate",
+    "region": "Global",
+    "description": "Check legal entity identifiers (LEIs), registered company names and reported parent relationships.",
+    "license": "CC0 for LEI data. Access conditions apply.",
+    "url": "https://www.gleif.org/en/lei-data/gleif-golden-copy/",
+    "terms": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "access": "Bulk download",
+    "example": "Compare a company’s LEI and its reported parent."
+  },
+  {
+    "id": "edgar",
+    "name": "SEC EDGAR",
+    "category": "Corporate",
+    "region": "United States",
+    "description": "Search corporate filings, annual reports and disclosures filed with the US Securities and Exchange Commission.",
+    "license": "Free access. Check rights before republishing filings.",
+    "url": "https://www.sec.gov/edgar/search/",
+    "terms": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+    "access": "Public search",
+    "example": "Find a listed company’s most recent 10-K filing."
+  },
+  {
+    "id": "ogd-india",
+    "name": "Open Government Data India",
+    "category": "Government",
+    "region": "India",
+    "description": "Find public datasets released by Indian ministries and departments, including state and district statistics.",
+    "license": "GODL India for covered datasets. Credit the publisher and link to the dataset.",
+    "url": "https://data.gov.in/",
+    "terms": "https://data.gov.in/Godl",
+    "access": "Public catalogue",
+    "example": "Look for state-level agricultural production in India."
+  },
+  {
+    "id": "world-bank",
+    "name": "World Bank Open Data",
+    "category": "Economics",
+    "region": "Global",
+    "description": "Compare economic and development indicators by country and year, including GDP, trade and population.",
+    "license": "CC BY 4.0 by default for World Bank open datasets. Check series-specific terms.",
+    "url": "https://data.worldbank.org/",
+    "terms": "https://datacatalog.worldbank.org/public-licenses",
+    "access": "Public search",
+    "example": "Compare GDP growth in India and Kenya."
+  },
+  {
+    "id": "wikidata",
+    "name": "Wikidata",
+    "category": "Reference",
+    "region": "Global",
+    "description": "Look up structured identifiers, alternate names and references for organisations and public institutions.",
+    "license": "CC0 for structured data only.",
+    "url": "https://www.wikidata.org/wiki/Help:Data_access",
+    "terms": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+    "access": "Query service",
+    "example": "Match an institution’s alternative names to one identifier."
+  },
+  {
+    "id": "crossref",
+    "name": "Crossref",
+    "category": "Research",
+    "region": "Global",
+    "description": "Find publication dates, journals, publishers and DOI records for scholarly works.",
+    "license": "Factual metadata is generally CC0. Abstract rights vary.",
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    "terms": "https://www.crossref.org/documentation/retrieve-metadata/",
+    "access": "Public API",
+    "example": "Verify the journal and publication date for a DOI."
+  },
+  {
+    "id": "openalex",
+    "name": "OpenAlex",
+    "category": "Research",
+    "region": "Global",
+    "description": "Explore research institutions, publications and topics using the open catalogue or a snapshot.",
+    "license": "CC0 metadata. Linked articles retain separate rights.",
+    "url": "https://openalex.org/",
+    "terms": "https://openalex.org/",
+    "access": "Free snapshot",
+    "example": "Find research institutions publishing on clean energy."
+  },
+  {
+    "id": "natural-earth",
+    "name": "Natural Earth",
+    "category": "Geospatial",
+    "region": "Global",
+    "description": "Download country boundaries, coastlines and physical geography for regional and world maps.",
+    "license": "Public domain map data.",
+    "url": "https://www.naturalearthdata.com/downloads/",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "access": "Bulk download",
+    "example": "Download a coastline layer for a regional map."
+  },
+  {
+    "id": "geonames",
+    "name": "GeoNames",
+    "category": "Geospatial",
+    "region": "Global",
+    "description": "Resolve public place names, alternate spellings and administrative divisions using country extracts.",
+    "license": "CC BY. Credit GeoNames.",
+    "url": "https://www.geonames.org/",
+    "terms": "https://www.geonames.org/export/",
+    "access": "Bulk download",
+    "example": "Check alternate names for Mumbai in the India extract."
+  },
+  {
+    "id": "usgs",
+    "name": "USGS Earthquakes",
+    "category": "Environment",
+    "region": "Global",
+    "description": "Review seismic events by time, region and magnitude using US Geological Survey GeoJSON feeds.",
+    "license": "USGS-produced data is US public domain. Check third-party exceptions.",
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+    "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "access": "Public feeds",
+    "example": "Compare earthquake counts across two regions."
+  }
+]
