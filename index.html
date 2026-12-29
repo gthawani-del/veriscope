@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veriscope — Source explorer</title><link rel="stylesheet" href="style.css"></head>
 <body><header><nav><strong><i></i>Veriscope</strong><div id="tabs"><button class="active">Sources</button><button>Saved <span id="count">0</span></button><button>Evidence lab</button></div></nav>
-<section><canvas aria-hidden="true" width="970" height="550"></canvas><h1>Source explorer</h1><p id="intro">Find public datasets and official records.</p>
-<label id="bar"><b>⌕</b><input type="search" id="query" placeholder="Search sources, topics or regions" aria-label="Search sources"><kbd>/</kbd></label></section></header>
+<section><canvas aria-hidden="true" width="970" height="550"></canvas><h1>Source explorer</h1><p id="intro">Browse links to public datasets and official records.</p>
+<label id="bar"><b aria-hidden="true">⌕</b><input type="search" id="query" placeholder="Search by source, topic or region" aria-label="Search sources"></label></section></header>
 <main><div id="library"><div class="tools"><select id="cat" aria-label="Category"><option value="">All categories</option></select><select id="region" aria-label="Region"><option value="">All regions</option></select><button id="download">↓ Export CSV</button></div>
-<p id="total" aria-live="polite">Loading sources…</p><div id="grid"></div></div>
-<div id="lab" hidden><h2>Compare two snapshots</h2><p>Choose two JSON objects to compare their top-level fields and SHA-256 fingerprints. Files stay on this device. Maximum 2 MB each.</p><form><label>Earlier snapshot<input type="file" accept=".json" required></label><label>Later snapshot<input type="file" accept=".json" required></label><button class="primary">Compare files</button></form><pre aria-live="polite"></pre></div></main>
+<div class="summary"><p id="total" aria-live="polite">Loading sources…</p><button id="reset" hidden>Clear filters</button></div><div id="grid"></div></div>
+<div id="lab" hidden><h2>Compare two snapshots</h2><p>Compare top-level fields and SHA-256 fingerprints. Both files stay on this device.</p><p class="limits">JSON objects only. Up to 2 MB each and 64 levels deep. Use strings for long IDs.</p><form><label>Earlier snapshot<input type="file" accept=".json" required></label><label>Later snapshot<input type="file" accept=".json" required></label><button class="primary">Compare files</button></form><pre aria-live="polite"></pre></div></main>
 <dialog><button id="close" aria-label="Close">×</button><article></article></dialog>
 <script type="module" src="app.js"></script></body></html>
