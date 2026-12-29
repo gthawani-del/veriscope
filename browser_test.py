@@ -8,7 +8,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get('CHROME_BIN'), args=['--disable-gpu'])
     for width in [320, 390, 768, 1366]:
-        p = browser.new_page(viewport={'width':width, 'height':844})
+        p = browser.new_page(has_touch=width<740, viewport={'width':width, 'height':844})
         p.set_default_timeout(3000)
         errors = []
         p.on('pageerror', lambda error: errors.append(str(error)))
@@ -19,6 +19,13 @@ with sync_playwright() as pw:
             box = p.locator(selector).first.bounding_box()
             assert min(box['width'],box['height']) >= 44, (width,selector,box)
         assert p.evaluate('document.documentElement.scrollWidth') == width
+        p.fill('#query','zzzz-no-match')
+        assert p.locator('.empty').is_visible()
+        if width<740:
+            p.tap('#reset')
+        else:
+            p.click('#reset')
+        assert p.locator('.card').count() == 10
         p.select_option('#region','India')
         p.fill('#query','India')
         p.locator('.save').press('Enter')
