@@ -1,0 +1,47 @@
+# Phase 2: public data adapters — dev evidence
+
+Tested on 2026-12-31 UTC. No API keys, paid APIs, database, GPU or external hardware. Live adapters retrieve small JSON results using fixed HTTPS endpoints and common request budgets; three offline datasets require only Node/JSON. All seven queries are intentionally scoped. No records from the raw sanction feeds concerning individuals, ships, aircraft, addresses, contacts, or aliases were retained.
+
+## Source rights, scope and limits
+
+| Source | Official docs / rights | Query and operational constraints |
+| --- | --- | --- |
+| Wikidata | [Data access](https://www.wikidata.org/wiki/Wikidata:Data_access), [CC0 structural data](https://www.wikidata.org/wiki/Wikidata:Licensing), [API etiquette](https://www.mediawiki.org/wiki/API:Etiquette) | Global but community coverage varies; Action API `wbsearchentities`, 5 results. Search descriptions filtered for obvious institutional/geographic terms, not authoritative entity classification; no personal facts or claim traversal. No paid tier/key. Avoid aggressive use; identify client, cache, retry on transient errors outside interactive flow. |
+| DataCite | [REST API](https://support.datacite.org/docs/api), [public data file/CC0](https://support.datacite.org/docs/datacite-public-data-file), [limits](https://support.datacite.org/docs/rate-limit) | Global DOI metadata, not full-text access. Public API limit 500 requests/5 minutes for anonymous clients; 1,000/5 minutes for identified clients per current docs. No author/creator names, contacts, abstracts or URLs supplied by publishers. Topic-only search 5 records. Timeout observed; no fabricated fallback. |
+| ROR | [REST API](https://ror.readme.io/docs/rest-api), [client ID](https://ror.readme.io/docs/client-id), [about](https://ror.org/about/) | Global research organization registry, CC0. Published limit 2,000 calls / 5 minutes/IP, no registration presently required; client-ID changes are paused per docs, revisit before general availability. Institutional records only; capped 10. |
+| USGS | [GeoJSON feeds](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php), [copyright and credits](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) | Public domain for USGS-produced material; no third-party assets copied. Global 24-hour feed, uneven monitoring and revised observations. No per-user tracking or exact personal coordinates. Service updates feed every minute. No numeric quota identified for summary feed; bounded calls/cache, not a streaming subscription. |
+| Natural Earth | [Dataset](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/), [official vector repo](https://github.com/nvkelso/natural-earth-vector), [public domain terms](https://www.naturalearthdata.com/about/terms-of-use/) | 1:110m generalized admin-0 country metadata, 177 entries. Bundled metadata only, no legal boundary guarantees or geometry rendering. No runtime API. |
+| OFAC | [Sanctions List Service](https://ofac.treasury.gov/sanctions-list-service), [SDN public data formats](https://ofac.treasury.gov/sdn-list), [XML schema namespace](https://ofac.treasury.gov/recent-actions/20240507_44) | US federal government list data; publicly distributed, no key or paid API. Worldwide designations under US programs. Only explicitly typed Entity entries from SDN XML, primary names; not the Consolidated/non-SDN list. Snapshot dated, no automated refresh or fuzzy matching. Default disabled. |
+| UK Sanctions List | [FCDO publication](https://www.gov.uk/government/publications/the-uk-sanctions-list), [GOV.UK terms](https://www.gov.uk/help/terms-conditions), [OGL v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | Crown public-sector information available under OGL unless exempt; commercial reuse requires attribution, excludes personal data and third-party rights. Contains public sector information licensed under the Open Government Licence v3.0. FCDO entity primary names only; exact match by name, dated extract, no automated refresh. Default disabled. |
+
+**Sanctions controls**: Dated SDN/UKSL sources are for identifying possible entity matches, not screening or legal determinations. No hit is not clearance. Verify current official registers, ownership, identifiers and other relevant lists manually with a human reviewer. No automated adverse decisions. Both disabled by default. The source descriptors and rows disclose primary-name, entity-only and snapshot scope; no fuzzy/person/alias matching. UK attribution also appears in result fields.
+
+**Privacy**: Live searches transmit a supplied topic/organization/place to the relevant source. No login credentials or PII are needed, but users must not submit personal/confidential data. Local snapshots need no upstream query. ROR addresses and contact details, DataCite creator lists, USGS event coordinates, and sanction addresses/IDs of individuals are not captured. Only structured public-record fields rendered; upstream descriptions/names are untrusted data and must be displayed as text.
+
+## Actual smoke results
+
+HTTP requests were verified directly against official HTTPS origins with the environment TLS CA; no verification disabled. Counts below are observed on the date above, not provider guarantees. No raw sanctions files included in the repository.
+
+| Source / query | HTTP / payload | Normalized result evidence |
+| --- | --- | --- |
+| Wikidata / `Microsoft` | 200, 5 search hits; [Action API](https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&search=Microsoft&limit=5) | Adapter returned 1: Microsoft (Q2283). Node helper live smoke also returned 1. |
+| DataCite / `Microsoft` | 200 on retry, 5 hits (13,877 bytes) [REST endpoint](https://api.datacite.org/dois?query=Microsoft&page%5Bsize%5D=5); initial call timed out | Adapter normalized captured response to 5 records. First title: Lost in Real Conversation: Field Evidence on Multi-Turn LLM Degradation from a Complete Three-Platform Operator Record. A bounded Node live call with page size 10 timed out; page size reduced to five. Subsequent live Node retry using the final five-record page size succeeded for both Microsoft (5 records) and climate (5 records). |
+| ROR / `Microsoft` | 200, 20 entries, [v2 search](https://api.ror.org/v2/organizations?query=Microsoft) | Adapter and live Node helper each returned 10; first Microsoft (India), `https://ror.org/04ww0w091`. |
+| USGS / `recent` | 200, 201 features, [all-day feed](https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson) | Adapter 10 earthquake entries; first captured event M 2.7 – 38 km S of Mina, Nevada, 2026-12-30T19:40:23.227Z. Independently live Node helper yielded 10, first M 5.1 – South Indian Ocean; changing result expected. |
+| Natural Earth / `India` | 200, 177 source features, [official raw GeoJSON](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson) | Local snapshot adapter returned India with ISO IND, 2026-12-31 retrieval date. |
+| OFAC / `AEROCARIBBEAN AIRLINES` | 200, 19,635 source list entries, [SDN XML](https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML) (29,717,514 bytes; official service redirect followed only during offline retrieval) | 10,133 explicit Entity entries; 1 matching primary name from dated snapshot with human-review notice. Source published 2026-12-18. |
+| UK / `HAJI KHAIRULLAH HAJI SATTAR MONEY EXCHANGE` | 200, [FCDO CSV](https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv), 50,671,328 bytes, report 30-Dec-2026 | 1,235 unique entity-primary-name/regime rows, 1,232 entity IDs after strict filtering and deduplication. 1 exact match with human-review notice. |
+
+All eight deterministic tests pass in `node --test phase2-public.test.mjs`; a red run before the adapter existed confirmed the missing implementation error. Live smoke results above are supplementary to deterministic tests and aren't bundled as fabricated fixtures.
+
+## Manifest / snapshot provenance
+
+These are release-local reduced JSON artifacts, not a database or a substitute for current authoritative sources. Source hashes reflect the downloaded original data, snapshot hashes reflect the committed extracts; raw originals were not retained inside the repository.
+
+| Snapshot | Source SHA-256 | Snapshot SHA-256 |
+| --- | --- | --- |
+| `natural-earth.json` | `6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f` | `1a72aae6be782b02903f33cf0671299e9300cd99e90b22c210129a1cebe899bc` |
+| `ofac.json` | `85678d080394baa053f1cd85ad69e1a3586d781ea17e371e1cc9ef8de4623873` | `3da9d79614b9ce370f111044df5144687f39df796412fdb91a6f1dfa69a53955` |
+| `uk-sanctions.json` | `7eda2b74ccdae0727e1fae479230c1543584e2927ceb372a37582e03062e78c1` | `f7a06ee99c4af77d53afd314bc6a2d56466a72b5ca0b10998d84a17e6bf210f1` |
+
+Reduction: Natural Earth `features[].properties` (NAME, FORMAL_EN, ISO_A2, ISO_A3, ADM0_A3, CONTINENT, SUBREGION, SOVEREIGNT) excluding null/`-99`. OFAC `sdnEntry` with `sdnType=Entity`: UID, first + last name, program list; no aliases or address data. UK `Designation Type=Entity`, `Name type=Primary Name`: Unique ID, joined Name 1..6, Regime Name, deduplicated. Sanction dates are the publication dates embedded in the original source rather than retrieval time. A repeatable, reviewed refresh process and data-retention policy are required before production enablement.

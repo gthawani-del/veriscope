@@ -29,3 +29,14 @@ Sources searches local catalogue metadata. Bookmarks and theme stay in localStor
 ## Tests
 
 Run npm test. For local Chromium, install Python Playwright and set CHROME_BIN to the browser executable. Run python browser_test.py and python standards_test.py for the existing directory and layout checks. Run python investigation_test.py for Tata Motors, HDFC Bank, Microsoft and Reliance Industries requests through the Node handler at four widths. It prints whether the live or fallback path was used.
+
+## Phase 2 — intelligence sources (dev)
+
+Open **Intelligence sources** from the main navigation for the 18-entry source registry and browser-local backoffice controls. It is a separate workspace; the existing investigation modules are unchanged. No Supabase, paid API, external tile server, or persistent application database is required.
+
+- Live sources are called individually. The API uses fixed upstream endpoints, bounded time/size, in-memory caching and process-local quota; these are not durable or globally enforced across serverless workers.
+- Browser controls and activity are local to that browser; they are not authenticated administration or an audit trail. Protect the dev deployment before external access or any credential-backed use.
+- Server operator controls: `VERISCOPE_DISABLED_SOURCES` (comma-separated IDs, always wins); `VERISCOPE_ENABLED_SOURCES` (explicit opt-in for sources disabled by default). GDELT is disabled after upstream failure. OFAC/UK data are dated, entity-only snapshots, not clearance checks; do not use for automated compliance decisions.
+- Three adapters require separately authorised, free credentials (`DATA_GOV_IN_API_KEY`, `COMPANIES_HOUSE_API_KEY`, `NASA_FIRMS_MAP_KEY`); none configured or live-tested in this rollout. Keep disabled until access protection and live checks are complete.
+- Leaflet/Cytoscape execute locally in the browser; Tesseract and DuckDB use optional CPU-only local CLI with browser result import. DuckDB is in-memory analytics only.
+- See [public-source evidence](docs/phase2-public.md), [business-source evidence](docs/phase2-business.md), [tool evidence](docs/phase2-tools.md), and [integration verification](docs/phase2-verification.md).

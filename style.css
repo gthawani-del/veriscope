@@ -140,3 +140,5 @@ article a:last-child{display:block;text-align:center;color:var(--accent);padding
  #download{gap:5px;min-width:48px}
  .unit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+
+.phase2-nav{color:#d4e3f7;font-size:14px;text-decoration:none;padding:10px 12px;border:1px solid #576981;border-radius:8px;display:inline-flex;align-items:center;min-height:44px}.phase2-nav:hover{background:#223858;color:white}
