@@ -1,0 +1,264 @@
+{
+  "tata motors": {
+    "rows": [
+      {
+        "title": "TATA MOTORS LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800ZFUZ3FBKQASV25",
+        "country": "IN",
+        "city": "Mumbai",
+        "hqCity": "Mumbai",
+        "hqCountry": "IN",
+        "fields": {
+          "LEI": "335800ZFUZ3FBKQASV25",
+          "Registry ID": "L29102MH2024PLC427506",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Headquarters city": "Mumbai",
+          "Headquarters country": "IN",
+          "Previous legal names": "TML COMMERCIAL VEHICLES LIMITED",
+          "Created": "2024-06-22",
+          "Record updated": "2026-07-23",
+          "GLEIF publication": "2026-12-29T08:00:00Z",
+          "Identity note": "Another record has this previous name. Check the registry ID and reporting period before comparing."
+        },
+        "matched": true
+      },
+      {
+        "title": "TATA MOTORS PASSENGER VEHICLES LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800BO2LHWJJ8TZI32",
+        "country": "IN",
+        "city": "Mumbai",
+        "hqCity": "Mumbai",
+        "hqCountry": "IN",
+        "fields": {
+          "LEI": "335800BO2LHWJJ8TZI32",
+          "Registry ID": "L28920MH1945PLC004520",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Headquarters city": "Mumbai",
+          "Headquarters country": "IN",
+          "Previous legal names": "TATA MOTORS LIMITED",
+          "Created": "1945-08-31",
+          "Record updated": "2026-07-09",
+          "GLEIF publication": "2026-12-29T08:00:00Z",
+          "Identity note": "Previous name match only. This is a different legal entity."
+        },
+        "matched": false
+      },
+      {
+        "title": "TATA MOTORS DESIGN TECH CENTRE PLC",
+        "url": "https://api.gleif.org/api/v1/lei-records/254900PYOOAEXUDAWJ53",
+        "country": "GB",
+        "city": "London",
+        "hqCity": "Coventry",
+        "hqCountry": "GB",
+        "fields": {
+          "LEI": "254900PYOOAEXUDAWJ53",
+          "Registry ID": "05551225",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "London",
+          "Country": "GB",
+          "Headquarters city": "Coventry",
+          "Headquarters country": "GB",
+          "Previous legal names": "TATA MOTORS EUROPEAN TECHNICAL CENTRE PLC",
+          "Created": "2005-09-01",
+          "Record updated": "2026-07-07",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": false
+      },
+      {
+        "title": "TATA MOTORS BODY SOLUTIONS LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/3358005RFVM41UXB8F68",
+        "country": "IN",
+        "city": "Mumbai",
+        "hqCity": "Mumbai",
+        "hqCountry": "IN",
+        "fields": {
+          "LEI": "3358005RFVM41UXB8F68",
+          "Registry ID": "U34101MH2006PLC164771",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Headquarters city": "Mumbai",
+          "Headquarters country": "IN",
+          "Previous legal names": "TATA MARCOPOLO MOTORS LIMITED",
+          "Created": "2006-09-19",
+          "Record updated": "2026-08-27",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": false
+      },
+      {
+        "title": "TATA MOTORS DIGITAL.AI LABS LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800APUMIAH5GJWX51",
+        "country": "IN",
+        "city": "Thane",
+        "hqCity": "Thane",
+        "hqCountry": "IN",
+        "fields": {
+          "LEI": "335800APUMIAH5GJWX51",
+          "Registry ID": "U62099MH2025PLC443024",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Thane",
+          "Country": "IN",
+          "Headquarters city": "Thane",
+          "Headquarters country": "IN",
+          "Created": "2025-03-16",
+          "Record updated": "2026-05-26",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": false
+      }
+    ],
+    "at": "2026-12-29T18:02:44.247Z"
+  },
+  "hdfc bank": {
+    "rows": [
+      {
+        "title": "HDFC BANK LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800ZQ6I4E2JXENC50",
+        "country": "IN",
+        "city": "Mumbai",
+        "hqCity": "Mumbai",
+        "hqCountry": "IN",
+        "fields": {
+          "LEI": "335800ZQ6I4E2JXENC50",
+          "Registry ID": "L65920MH1994PLC080618",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Mumbai",
+          "Country": "IN",
+          "Headquarters city": "Mumbai",
+          "Headquarters country": "IN",
+          "Created": "1994-08-29",
+          "Record updated": "2026-12-10",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": true
+      }
+    ],
+    "at": "2026-12-29T18:02:48.683Z"
+  },
+  "microsoft": {
+    "rows": [
+      {
+        "title": "MICROSOFT CORPORATION",
+        "url": "https://api.gleif.org/api/v1/lei-records/INR2EJN1ERAN0W5ZP974",
+        "country": "US",
+        "city": "Tumwater",
+        "hqCity": "Redmond",
+        "hqCountry": "US",
+        "fields": {
+          "LEI": "INR2EJN1ERAN0W5ZP974",
+          "Registry ID": "600 413 485",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "Tumwater",
+          "Country": "US",
+          "Headquarters city": "Redmond",
+          "Headquarters country": "US",
+          "Created": "1993-09-22",
+          "Record updated": "2026-04-07",
+          "GLEIF publication": "2026-12-29T08:00:00Z",
+          "Identity note": "US issuer alias. A separate Belgian entity is named Microsoft. Confirm the LEI."
+        },
+        "matched": true
+      },
+      {
+        "title": "Microsoft",
+        "url": "https://api.gleif.org/api/v1/lei-records/967600DJA1Q8K13MZ845",
+        "country": "BE",
+        "city": "Zaventem",
+        "hqCity": "Zaventem",
+        "hqCountry": "BE",
+        "fields": {
+          "LEI": "967600DJA1Q8K13MZ845",
+          "Registry ID": "0437910359",
+          "Entity status": "ACTIVE",
+          "LEI status": "LAPSED",
+          "Registered city": "Zaventem",
+          "Country": "BE",
+          "Headquarters city": "Zaventem",
+          "Headquarters country": "BE",
+          "Record updated": "2019-01-09",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": false
+      },
+      {
+        "title": "MICROSOFT RESEARCH LAB INDIA PRIVATE LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800D26VJUW8QY7H25",
+        "country": "IN",
+        "city": "New Delhi",
+        "hqCity": "New Delhi",
+        "hqCountry": "IN",
+        "fields": {
+          "LEI": "335800D26VJUW8QY7H25",
+          "Registry ID": "U73100DL2004PTC129754",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "New Delhi",
+          "Country": "IN",
+          "Headquarters city": "New Delhi",
+          "Headquarters country": "IN",
+          "Created": "2004-10-07",
+          "Record updated": "2026-03-06",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": false
+      },
+      {
+        "title": "MICROSOFT CORPORATION (INDIA) PRIVATE LIMITED",
+        "url": "https://api.gleif.org/api/v1/lei-records/335800E7D8TEYEZOH405",
+        "country": "IN",
+        "city": "New Delhi",
+        "hqCity": "New Delhi",
+        "hqCountry": "IN",
+        "fields": {
+          "LEI": "335800E7D8TEYEZOH405",
+          "Registry ID": "U74899DL1988PTC032549",
+          "Entity status": "ACTIVE",
+          "LEI status": "ISSUED",
+          "Registered city": "New Delhi",
+          "Country": "IN",
+          "Headquarters city": "New Delhi",
+          "Headquarters country": "IN",
+          "Created": "1988-07-21",
+          "Record updated": "2026-04-19",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": false
+      },
+      {
+        "title": "MICROSOFT MOBILE GLOBAL FINANCE B.V.",
+        "url": "https://api.gleif.org/api/v1/lei-records/549300C8WN23B1QHFO97",
+        "country": "NL",
+        "city": "Amsterdam",
+        "hqCity": "Seattle",
+        "hqCountry": "US",
+        "fields": {
+          "LEI": "549300C8WN23B1QHFO97",
+          "Registry ID": "59638672",
+          "Entity status": "ACTIVE",
+          "LEI status": "LAPSED",
+          "Registered city": "Amsterdam",
+          "Country": "NL",
+          "Headquarters city": "Seattle",
+          "Headquarters country": "US",
+          "Record updated": "2023-07-31",
+          "GLEIF publication": "2026-12-29T08:00:00Z"
+        },
+        "matched": false
+      }
+    ],
+    "at": "2026-12-29T18:02:53.140Z"
+  }
+}

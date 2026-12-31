@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veriscope — Local evidence tools</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/vendor/phase2/leaflet.css"><link rel="stylesheet" href="/tools-phase2.css">
+<script defer src="/vendor/phase2/leaflet.js"></script><script defer src="/vendor/phase2/cytoscape.min.js"></script>
+<script type="module" src="/tools-phase2.js"></script>
+</head>
+<body>
+<header><nav><strong>Veriscope</strong><a href="/">Investigate</a><a href="/sources-phase2.html">Intelligence sources</a></nav></header>
+<main id="local-tools">
+<h1>Local evidence tools</h1>
+<p>Process authorized evidence on your device. No external tile servers, document uploads, paid APIs or application database. Tool availability follows the backoffice controls in this browser.</p>
+<div class="tool-grid">
+<section class="tool-panel" id="leaflet-panel">
+<h2>Map coordinates</h2><p class="meta">Leaflet · local land geometry · global coverage</p>
+<label for="map-input">Coordinates (JSON)</label>
+<textarea id="map-input" spellcheck="false" maxlength="20000">[{"name":"Mumbai","lat":19.076,"lon":72.8777}]</textarea>
+<button id="map-run" class="primary">Draw map</button><p role="status" id="map-status"></p>
+<div id="map" class="visual" aria-label="Map of selected coordinates"></div>
+<p class="small">Natural Earth 1:110m land only; not a street map. No address lookup.</p>
+</section>
+<section class="tool-panel" id="cytoscape-panel">
+<h2>Entity relationships</h2><p class="meta">Cytoscape.js · manually supplied nodes and edges</p>
+<label for="graph-input">Relationship graph (JSON)</label>
+<textarea id="graph-input" spellcheck="false" maxlength="50000">{"nodes":[{"id":"a","label":"Source A"},{"id":"b","label":"Entity B"}],"edges":[{"source":"a","target":"b","label":"reported link"}]}</textarea>
+<button id="graph-run" class="primary">Draw relationships</button><p role="status" id="graph-status"></p>
+<div id="graph" class="visual" aria-label="Relationship graph"></div>
+<p class="small">The graph represents only your input, not independently verified relationships.</p>
+</section>
+<section class="tool-panel" id="tesseract-panel">
+<h2>Extract image text</h2><p class="meta">Tesseract OCR · local CLI only</p>
+<p>The browser cannot execute native OCR. With Tesseract, English language data and Pillow installed locally, run these commands in your project terminal:</p>
+<pre>python scripts/phase2-tools.py preflight
+python scripts/phase2-tools.py ocr image.png &gt; ocr.json</pre>
+<label for="tesseract-input">Paste output JSON for review</label>
+<textarea id="tesseract-input" maxlength="100000" placeholder="Paste ocr.json"></textarea>
+<button id="tesseract-run" class="primary">Review OCR result</button><p role="status" id="tesseract-status"></p>
+<pre id="tesseract-output" hidden></pre>
+<p class="small">PNG/JPEG only, max 4 MB / 8 megapixels. Results are user-supplied and not authenticated.</p>
+</section>
+<section class="tool-panel" id="duckdb-panel">
+<h2>Analyze CSV evidence</h2><p class="meta">DuckDB · local CLI only</p>
+<p>No database setup needed. Install the pinned Python package locally; the CLI aggregates a bounded CSV with header <code>category,amount</code> in memory.</p>
+<pre>python scripts/phase2-tools.py preflight
+python scripts/phase2-tools.py analytics data.csv &gt; analytics.json</pre>
+<label for="duckdb-input">Paste output JSON for review</label>
+<textarea id="duckdb-input" maxlength="100000" placeholder="Paste analytics.json"></textarea>
+<button id="duckdb-run" class="primary">Review analytics result</button><p role="status" id="duckdb-status"></p>
+<pre id="duckdb-output" hidden></pre>
+<p class="small">Max 1 MB / 10,000 rows / 200 categories. No arbitrary SQL or persistent state.</p>
+</section>
+</div>
+</main></body></html>
